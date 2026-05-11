@@ -1,0 +1,35 @@
+<div class="container">
+    <div class="row">
+        <div class="col-sm-12 col-md-8">
+            <div class="container">
+                <div class="row">
+                    @for (card of cards; track card.id) {
+                    <div class="col-3">
+                        @if(card.isFlipped){
+                        <div class="card card-body position-relative mb-2">
+                            <div class="card-img">
+                                <img id="{{ card.id }}" src="{{ card.img_src }}" alt="front card" class="img-fluid h-100">
+                            </div>
+                        </div>
+                        }@else{
+                        <div class="card card-body position-relative mb-2">
+                            <div class="card-img-overlay position-absolute">
+                                <img src="/images/backcard.png" alt="back card" class="img-fluid">
+                            </div>
+                            <div class="card-img">
+                                <img id="{{ card.id }}" src="{{ card.img_src }}" alt="front card" class="img-fluid h-100">
+                            </div>
+                        </div>
+                        }
+                    </div>
+                    }
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-12 col-md-4">
+            <button class="btn btn-success m-2">Start Game</button>
+            <button class="btn btn-primary m-2">Reset Game</button>
+            <button class="btn btn-warning m-2" >Flip Card</button>
+        </div>
+    </div>
+</div>
