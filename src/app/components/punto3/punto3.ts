@@ -15,5 +15,7 @@ export class Punto3 {
   constructor(private cardService: CardService) {
     this.cards = this.cardService.getCards();
   }
-
+  flipCard(cardId: number): void {
+    this.cardService.flipCard(cardId);
+  }
 }
