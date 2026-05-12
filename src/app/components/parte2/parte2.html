@@ -1,0 +1,109 @@
+<div class="container mt-4">
+    <form #registrationForm="ngForm">
+        <div class="mb-3">
+            <label for="id" class="form-label">ID</label>
+            <input [(ngModel)]="registration._id" type="number" class="form-control" id="id" placeholder="Enter ID"
+                name="id" required>
+        </div>
+        <div class="mb-3">
+            <label for="dni" class="form-label">DNI</label>
+            <input [(ngModel)]="registration.dni" type="text" class="form-control" id="dni" placeholder="Enter DNI"
+                name="dni" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="category" class="form-label">Category</label>
+            <select class="form-select" id="category" [(ngModel)]="categorySelected" name="category" required>
+                @for (category of categories; track $index) {
+                <option [ngValue]="category">
+                    {{ category.description }}
+                </option>
+                }
+
+            </select>
+        </div>
+        <div class="mb-3">
+            <label for="date" class="form-label">Registration Date</label>
+            <input [(ngModel)]="registration.dateRegistration" type="date" class="form-control" id="date" name="date"
+                required>
+        </div>
+        <div class="mb-3">
+            <label for="email" class="form-label">Email address</label>
+            <input [(ngModel)]="registration.email" type="email" class="form-control" id="email"
+                placeholder="name@example.com" name="email" required>
+        </div>
+        <div class="mb-3">
+            <label for="course" class="form-label">Course</label>
+            <select class="form-select" id="course" [(ngModel)]="courseSelected" name="course"
+                required>
+                @for (course of courses; track $index) {
+                <option [ngValue]="course">
+                    {{ course.description }}
+                </option>
+                }
+            </select>
+        </div>
+        @if (courseSelected && categorySelected) {
+        <div class="mb-3">
+            <label class="form-label fw-bold d-block">
+                Total: <Strong>{{ calculateDiscountedPrice() | currency:'USD':'symbol' }}</Strong>
+            </label>
+        </div>
+        }
+
+        <button type="submit" class="btn btn-primary w-100" [disabled]="!registrationForm.form.valid"
+            (click)="addRegistration()">Submit</button>
+
+    </form>
+
+    <section>
+        <h2 class="mt-4">Registrations</h2>
+        <table class="table table-striped mt-3">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>DNI</th>
+                    <th>Category</th>
+                    <th>Registration Date</th>
+                    <th>Email</th>
+                    <th>Course</th>
+                    <th>Total Price</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (registration of registrations; track $index) {
+                <tr>
+                    <td>{{ registration._id }}</td>
+                    <td>{{ registration.dni }}</td>
+                    <td>{{ registration.category.description }}</td>
+                    <td>{{ registration.dateRegistration | date:'shortDate' }}</td>
+                    <td>{{ registration.email }}</td>
+                    <td>{{ registration.course.description }}</td>
+                    <td>{{ calculateDiscountedPrice() | currency:'USD':'symbol' }}</td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </section>
+    <section>
+        <h2 class="mt-4">Categories Resume</h2>
+        <table class="table table-striped mt-3">
+            <thead>
+                <tr>
+                    <th>Estudiante</th>
+                    <th>Egresado</th>
+                    <th>Particulares</th>
+                    <th>Total Registrations</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>{{ countRegistrationsByCategory(1) }}</td>
+                    <td>{{ countRegistrationsByCategory(2) }}</td>
+                    <td>{{ countRegistrationsByCategory(3) }}</td>
+                    <td>{{ registrations.length }}</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+</div>
